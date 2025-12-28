@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Member Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/member-dash-style.css}" />
+</head>
+<body>
+<h1>Available Books</h1>
+
+<!-- Show success or error messages -->
+<p th:if="${message}" style="color:green" th:text="${message}"></p>
+<p th:if="${error}" style="color:red" th:text="${error}"></p>
+
+<!-- Book List with checkboxes -->
+<form th:action="@{/borrowBooks}" method="post">
+    <p>
+        Your Name: <input type="text" name="memberName" required />
+    </p>
+    <table border="1">
+        <tr>
+            <th>Select</th>
+            <th>ISBN</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Price</th>
+            <th>Copies</th>
+        </tr>
+        <tr th:each="b : ${books}">
+            <td><input type="checkbox" name="selectedIsbns" th:value="${b.isbn}" /></td>
+            <td th:text="${b.isbn}"></td>
+            <td th:text="${b.title}"></td>
+            <td th:text="${b.author}"></td>
+            <td th:text="${b.price}"></td>
+            <td th:text="${b.copies}"></td>
+        </tr>
+    </table>
+    <button type="submit">Borrow Selected Books</button>
+</form>
+<h2 style="text-align:center; margin-top: 50px;">Copies Available (Visual)</h2>
+
+<div class="bar-chart">
+    <div th:each="b : ${books}" class="bar-row">
+        <span class="bar-label" th:text="${b.title}"></span>
+        <div class="bar-track">
+            <div class="bar-fill" th:style="'width:' + (${b.copies} * 10) + 'px'"></div>
+            <span class="bar-count" th:text="${b.copies}"></span>
+        </div>
+    </div>
+</div>
+</body>
+</html>

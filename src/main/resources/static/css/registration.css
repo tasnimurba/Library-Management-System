@@ -1,0 +1,159 @@
+/* General Body Styling */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: url('/library3.jpg') no-repeat center center fixed;
+    background-size: cover;
+    background-color: transparent; /* Ensure no fallback color */
+    margin: 0;
+    padding: 0;
+}
+
+/* Overlay effect */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.4); /* Dark overlay */
+    z-index: -1;
+}
+
+/* Card Styling */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    max-width: 380px; /* Adjusted for a smaller box */
+    margin: auto;
+    background-color: white;
+}
+
+/* Hover effect for card */
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* Card Body */
+.card-body {
+    padding: 2rem;
+}
+
+/* Logo Styling */
+.logo-img img {
+    display: block;
+    margin: 0 auto 1rem auto;
+    animation: fadeInLogo 1.2s ease forwards;
+    opacity: 0;
+}
+
+/* Logo animation */
+@keyframes fadeInLogo {
+    to { opacity: 1; transform: scale(1.05); }
+}
+
+/* Header Styling */
+p.text-center {
+    font-weight: 700;
+    color: #333;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Form Styling */
+.form-label {
+    font-weight: 600;
+    color: #222;
+}
+
+/* Form Control Styling */
+.form-control {
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Focus Effect on Form Control */
+.form-control:focus {
+    border-color: #4e73df;
+    box-shadow: 0 0 0 3px rgba(78, 115, 223, 0.25);
+}
+
+/* Submit Button Styling */
+.btn-primary {
+    background-color: #4e73df;
+    border-color: #4e73df;
+    font-size: 1.1rem;
+    padding: 12px 0;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* Hover effect for Submit Button */
+.btn-primary:hover {
+    background-color: #2e59d9;
+    border-color: #2653d4;
+    transform: scale(1.03);
+}
+
+/* Error Message Styling */
+.alert {
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #842029;
+    border: 1px solid #f5c6cb;
+}
+
+/* Links and Sign In text */
+.text-primary {
+    color: #4e73df !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+a.text-primary:hover {
+    text-decoration: underline;
+    color: #375acb !important;
+    transition: color 0.3s ease;
+}
+
+/* Additional Footer Text */
+form .text-center mt-3 p {
+    color: #666;
+}
+
+/* Form Container Centering */
+.page-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .card {
+        max-width: 90%;
+    }
+
+    .logo-img img {
+        width: 150px;
+    }
+
+    .form-label {
+        font-size: 0.9rem;
+    }
+}

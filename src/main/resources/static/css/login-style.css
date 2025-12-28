@@ -1,0 +1,146 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: url('/library3.jpg') no-repeat center center fixed;
+    background-size: cover;
+    background-color: transparent; /* ensure no fallback color shows */
+    margin: 0;
+    padding: 0;
+}
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.4); /* dark overlay */
+    z-index: -1;
+}
+
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.bg-gradient {
+    background: url('/library2.jpg') no-repeat center center fixed;
+    background-size: cover;
+    padding: 2rem 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: slideIn 1.5s ease-in-out;
+}
+
+@keyframes slideIn {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    max-width: 350px; /* Reduced from 400px to make it a little smaller */
+    margin: auto;
+    background-color: white;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 40px rgba(0, 0, 2, 0.25);
+}
+
+.card-body {
+
+    padding: 2rem;
+}
+
+.logo-img img {
+    display: block;
+    margin: 0 auto 1rem auto;
+    animation: fadeInLogo 1.2s ease forwards;
+    opacity: 0;
+}
+
+@keyframes fadeInLogo {
+    to { opacity: 1; transform: scale(1.05); }
+}
+
+h5 {
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 1.5rem;
+    font-size: 1.4rem;
+    text-align: center;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #222;
+}
+
+.form-control {
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: #4e73df;
+    box-shadow: 0 0 0 3px rgba(78, 115, 223, 0.25);
+}
+
+.btn-primary {
+    background-color: #4e73df;
+    border-color: #4e73df;
+    font-size: 1.1rem;
+    padding: 12px 0;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: #2e59d9;
+    border-color: #2653d4;
+    transform: scale(1.03);
+}
+
+.alert {
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #842029;
+    border: 1px solid #f5c6cb;
+}
+
+.text-primary {
+    color: #4e73df !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+a.text-primary:hover {
+    text-decoration: underline;
+    color: #375acb !important;
+    transition: color 0.3s ease;
+}
+
+form {
+    background-color: #f9f9f9;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    margin-top: 1rem;
+}

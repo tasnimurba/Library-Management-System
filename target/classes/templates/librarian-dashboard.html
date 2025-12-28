@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+    <title>Book Management</title>
+    <link rel="stylesheet" th:href="@{/css/librarian-dash-style.css}" />
+</head>
+<body>
+<h1>Book Management</h1>
+
+<!-- Show success or error messages -->
+<p th:if="${error}" style="color:red" th:text="${error}"></p>
+<p th:if="${message}" style="color:green" th:text="${message}"></p>
+
+<!-- Add Book Form -->
+<form th:action="@{/saveBook}" th:object="${book}" method="post">
+    <p>ISBN: <input type="text" th:field="*{isbn}" required /></p>
+    <p>Title: <input type="text" th:field="*{title}" required /></p>
+    <p>Author: <input type="text" th:field="*{author}" required /></p>
+    <p>Copies: <input type="text" th:field="*{copies}" required /></p>
+    <p>Price: <input type="number" th:field="*{price}" required /></p>
+
+    <button type="submit">Save</button>
+</form>
+
+<!-- Update Book Form -->
+<form th:action="@{/updateBook}" th:object="${book}" method="post">
+    <p>ISBN: <input type="text" th:field="*{isbn}" required /></p>
+    <p>Update Title: <input type="text" th:field="*{title}" required /></p>
+    <p>Update Author: <input type="text" th:field="*{author}" required /></p>
+    <p>Update Price: <input type="number" th:field="*{price}" required /></p>
+    <button type="submit">Update</button>
+</form>
+
+<!-- Delete Book by ISBN -->
+<form th:action="@{/deleteBook}" method="post">
+    <p>Delete by ISBN: <input type="text" name="isbn" required /></p>
+    <button type="submit">Delete</button>
+</form>
+
+<!-- Get Book by ISBN -->
+<form th:action="@{/getBook}" method="post">
+    <p>Find by ISBN: <input type="text" name="isbn" required /></p>
+    <button type="submit">Find</button>
+</form>
+
+<!-- Book List -->
+<h2>Book List</h2>
+<table border="1">
+    <tr>
+        <th>ISBN</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Price</th>
+        <th>Copies</th>
+        <th>Action</th>
+    </tr>
+    <tr th:each="b : ${books}">
+        <td th:text="${b.isbn}"></td>
+        <td th:text="${b.title}"></td>
+        <td th:text="${b.author}"></td>
+        <td th:text="${b.price}"></td>
+        <td th:text="${b.copies}"></td>
+        <td>
+            <form th:action="@{/getBook}" method="post">
+                <input type="hidden" name="isbn" th:value="${b.isbn}" />
+                <button type="submit">Edit</button>
+            </form>
+        </td>
+    </tr>
+</table>
+<h2>Borrow Requests</h2>
+<table border="1">
+    <tr>
+        <th>Member</th>
+        <th>ISBNs</th>
+        <th>Borrow Date</th>
+        <th>Return Date</th>
+        <th>Fine</th>
+
+
+        <th>Action</th>
+    </tr>
+    <tr th:each="req, iterStat : ${borrowRequests}">
+        <td th:text="${req.memberName}">Member</td>
+        <td>
+            <span th:each="isbn : ${req.isbns}" th:text="${isbn + ' '}"></span>
+        </td>
+        <td th:text="${req.borrowDate}"></td>
+        <td th:text="${req.returnDate}">Not returned</td>
+        <td th:text="${req.fine}"></td>
+
+        <td>
+            <form th:action="@{/returnBook}" method="post" th:if="${req.returnDate == null}">
+                <input type="hidden" name="index" th:value="${iterStat.index}" />
+                <button type="submit">Mark as Returned</button>
+            </form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

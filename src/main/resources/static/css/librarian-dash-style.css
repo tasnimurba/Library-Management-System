@@ -1,0 +1,144 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: url('/library3.jpg') no-repeat center center fixed;
+    background-size: cover;
+    background-color: transparent;
+    background-position: center;
+
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+
+h1, h2 {
+    text-align: center;
+    color: #ffffff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Added subtle shadow for better visibility */
+}
+
+form {
+    background-color: rgba(255, 239, 204, 0.9);
+    padding: 20px;
+    margin: 20px auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    max-width: 400px;
+    transition: transform 0.3s ease-in-out;
+}
+
+form:hover {
+    transform: scale(1.02); /* Adds a hover zoom effect on the form */
+}
+
+form p {
+    margin: 10px 0;
+}
+
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #3498db; /* Changed border color to blue */
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 14px;
+    background-color: #ecf0f1; /* Changed background color to light gray */
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+    border-color: #1abc9c; /* On focus, border turns greenish */
+    background-color: #f4f6f7; /* Background turns a bit lighter */
+}
+
+input[type="text"]:hover,
+input[type="number"]:hover {
+    background-color: #dfe6e9; /* Slightly darker gray on hover */
+}
+
+button {
+    margin-top: 10px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px); /* Adds slight hover lift effect */
+}
+
+button:active {
+    transform: translateY(2px); /* Adds active button effect */
+}
+
+p {
+    text-align: center;
+    font-weight: bold;
+}
+
+table {
+    width: 90%;
+    margin: 30px auto;
+    border-collapse: collapse;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    border-radius: 6px; /* Rounded corners for the table */
+    transition: background-color 0.3s ease;
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #3498db;
+    color: white;
+    font-weight: bold;
+}
+
+td {
+    background-color: #f4f4f4; /* Changed the table cell color to light gray */
+    transition: background-color 0.3s ease;
+}
+
+tr:nth-child(even) td {
+    background-color: #ecf0f1; /* Alternating row colors */
+}
+
+tr:hover td {
+    background-color: #f39c12; /* On row hover, background turns yellow */
+    color: white; /* Text color changes to white */
+}
+
+form table {
+    box-shadow: none;
+    margin: 0;
+}
+
+@media (max-width: 500px) {
+    body {
+        padding: 10px;
+    }
+
+    form, table {
+        width: 100%;
+    }
+
+    th, td {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
